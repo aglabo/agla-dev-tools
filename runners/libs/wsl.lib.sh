@@ -8,7 +8,7 @@
 # https://opensource.org/licenses/MIT
 
 # Guard against double sourcing
-[[ -n ${_WSL_LIB_SH:-}   ]] && return 0
+[[ -n ${_WSL_LIB_SH:-} ]] && return 0
 readonly _WSL_LIB_SH=1
 
 #
@@ -30,7 +30,7 @@ is_windows_host() {
 # @exitcode 0 if wsl.exe is callable, 1 otherwise
 #
 is_wsl_available() {
-  command -v wsl.exe >/dev/null  2>&1
+  command -v wsl.exe > /dev/null 2>&1
 }
 
 #
