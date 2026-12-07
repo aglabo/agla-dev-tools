@@ -1,3 +1,9 @@
+<!-- markdownlint-disable first-line-h1 -->
+
+<!-- textlint-disable ja-technical-writing/ja-no-mixed-period -->
+[English](README.md) | 日本語
+<!-- textlint-enable ja-technical-writing/ja-no-mixed-period -->
+
 # agla-dev-tools(日本語版)
 
 aglabo プロジェクト向けの開発ツール管理パッケージです。
@@ -69,6 +75,10 @@ CI 環境では何もしません。
 > **注意事項**
 > `commitlint`、`concurrently`、`ls-lint`、`rimraf`、`secretlint` は pnpm でインストールされます。
 > それ以外のツールは別途インストールし、`PATH` から実行できるようにしてください。
+
+## リリースノート
+
+各リリースの変更内容は [Release-Note.md](./Release-Note.md) をご覧ください。
 
 ## ライセンス
 

@@ -1,3 +1,7 @@
+<!-- markdownlint-disable first-line-h1 -->
+
+English | [日本語](README.ja.md)
+
 # agla-dev-tools
 
 Development tools management package for aglabo projects.
@@ -71,6 +75,10 @@ It does nothing in CI.
 > **Note**
 > `commitlint`, `concurrently`, `ls-lint`, `rimraf`, and `secretlint` are installed by pnpm.
 > The other tools are installed separately and must be available on `PATH`.
+
+## Release Notes
+
+See [Release-Note.md](./Release-Note.md) for the changes in each release.
 
 ## License
 
