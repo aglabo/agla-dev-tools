@@ -1,5 +1,5 @@
-# src: ./.editorconfig
-# @(#) : editorconfig template (shfmt reads the shell script settings from here)
+# src: .editorconfig
+# @(#) : editorconfig base settings (with shfmt settings)
 #
 # Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
 #
@@ -7,7 +7,6 @@
 # https://opensource.org/licenses/MIT
 
 root = true
-
 
 # ─────────────────────────────
 # Base Settings
@@ -23,13 +22,16 @@ tab_width = 2
 # ─────────────────────────────
 # Exclude directories/files
 # ─────────────────────────────
+[**/temp/**]
+ignore = true
+
 [**/node_modules/*]
 ignore = true
 
 [**/.tools/*]
 ignore = true
 
-[.local/*]
+[**/.local/*]
 ignore = true
 
 [**/*.spec.sh]
@@ -47,11 +49,11 @@ tab_width = 2
 #  shell script formatter settings
 # --language-dialect
 shell_variant      = bash
-simplify           = false
-binary_next_line   = false
+simplify           = true
+binary_next_line   = true
 # --case-indent
-switch_case_indent = false
-space_redirects    = false
+switch_case_indent = true
+space_redirects    = true
 keep_padding       = true
 # --func-next-line
 function_next_line = false

@@ -30,7 +30,7 @@ Requirements: Node.js 24+, pnpm 12+, and bash.
 ```bash
 git clone https://github.com/aglabo/agla-dev-tools.git
 cd agla-dev-tools
-pnpm install   # the `prepare` script runs scripts/setup-dev-env.sh
+pnpm install # the `prepare` script runs scripts/setup-dev-env.sh
 ```
 
 `scripts/setup-dev-env.sh` sets up the local environment (lefthook hooks, shellspec, aglabo tools).
