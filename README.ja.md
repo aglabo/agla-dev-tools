@@ -28,7 +28,7 @@ aglabo プロジェクト向けの開発ツール管理パッケージです。
 ```bash
 git clone https://github.com/aglabo/agla-dev-tools.git
 cd agla-dev-tools
-pnpm install   # `prepare` スクリプトが scripts/setup-dev-env.sh を実行します
+pnpm install # `prepare` スクリプトが scripts/setup-dev-env.sh を実行します
 ```
 
 `scripts/setup-dev-env.sh` はローカル環境(lefthook フック、shellspec、aglabo ツール)をセットアップします。
