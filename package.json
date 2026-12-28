@@ -40,13 +40,13 @@
     "commitlint": "^21.3.0",
     "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.6",
     "secretlint": "^14.1.0"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=24",
     "pnpm": ">=12"
   },
-  "@(#)": "Development tools management package"
+  "@(#)": "agla Development tools: common development tools package"
 }
