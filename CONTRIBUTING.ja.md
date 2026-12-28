@@ -44,9 +44,9 @@ pnpm install   # `prepare` スクリプトが scripts/setup-dev-env.sh を実行
   シェルスクリプトのテストを実行します。
 - shellcheck (`pnpm run lint:sh`)
   シェルスクリプトを静的解析します。
-- shfmt (`pnpm run check:sh`)
-  シェルスクリプトの書式を検査します。
-- jactionlint / ghalint (`pnpm run lint:gha`)
+- dprint (`pnpm run check:dprint`)
+  シェルスクリプト (shfmt) を含むファイルの書式を検査します。
+- arbitre / ghalint (`pnpm run lint:gha`)
   GitHub Actions ワークフローを検証します。
 - textlint (`pnpm run lint:text`)
   技術文書として読みやすく、表現上の問題がないかを検証します。
@@ -61,8 +61,8 @@ pnpm install   # `prepare` スクリプトが scripts/setup-dev-env.sh を実行
 
 <!-- textlint-disable ja-technical-writing/max-comma -->
 
-- コードフォーマット: dprint (`pnpm run format:dprint`)、shfmt (`pnpm run format:sh`)
-- リント: shellcheck, jactionlint, ghalint, textlint, markdownlint
+- コードフォーマット: dprint (`pnpm run format:dprint`、シェルスクリプトは shfmt)
+- リント: shellcheck, arbitre, ghalint, textlint, markdownlint
 - スペルチェック: cspell
 
 <!-- textlint-enable ja-technical-writing/max-comma -->

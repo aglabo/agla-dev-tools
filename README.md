@@ -16,12 +16,15 @@ It also provides shared tool configs (`configs/`) and Git hooks.
 
 - Tool wrappers in `bin/` that delegate to the shared runner `bin/libs/run-node-bin`
   - POSIX shell and Windows `.cmd` (no bash needed on Windows)
-  - `commitlint`, `concurrently`, `ls-lint`, `rimraf`, `secretlint`
-- Runner scripts in `runners/` for linting, formatting, and testing
-  - `jactionlint`, `ghalint`, `markdownlint`, `shellcheck`, `shellspec`, `shfmt`, `textlint`, `betterleaks`
-- Shared tool configs in `configs/` (betterleaks, git-cliff, commitlint, secretlint, shellcheck)
+  - `commitlint`, `concurrently`, `cross-env`, `ls-lint`, `rimraf`, `secretlint`
+- Runner scripts in `runners/` for linting, testing, and secret scanning
+  - `arbitre`, `ghalint`, `markdownlint`, `shellcheck`, `shellspec`, `textlint`, `betterleaks`
+- Shared tool configs in `configs/` (git-cliff, commitlint, shellcheck)
+  - A runner looks for its config in `configs/` or the project root, then in `global-configs/`
+    under `${XDG_CONFIG_HOME}` or `~/.config`
 - Git hooks powered by `lefthook`
-  - `pre-commit`: secret scanning with `betterleaks` and `secretlint`
+  - `pre-commit`: secret scanning with `betterleaks` and `secretlint`, actions lock check, and document lint
+  - `pre-push`: secret scanning of outgoing commits with `betterleaks`, and actions lock check
   - `prepare-commit-msg`: AI-generated commit message draft (`scripts/prepare-commit-msg.sh`)
   - `commit-msg`: Conventional Commits check with `commitlint`
 
@@ -45,10 +48,9 @@ It does nothing in CI.
 | Command                                     | Description                                |
 | ------------------------------------------- | ------------------------------------------ |
 | `pnpm run scan:secrets`                     | Scan for secrets (secretlint, betterleaks) |
-| `pnpm run check:sh` / `pnpm run format:sh`  | Check / format shell scripts (shfmt)       |
 | `pnpm run lint:sh`                          | Lint shell scripts (shellcheck)            |
 | `pnpm run test:sh` / `pnpm run test:sh:all` | Run ShellSpec tests                        |
-| `pnpm run lint:gha`                         | Lint GitHub Actions (jactionlint, ghalint) |
+| `pnpm run lint:gha`                         | Lint GitHub Actions (arbitre, ghalint)     |
 | `pnpm run lint:text` / `lint:markdown`      | Lint documents (textlint, markdownlint)    |
 | `pnpm run lint:spells`                      | Spell check (cspell)                       |
 | `pnpm run check:dprint` / `format:dprint`   | Check / format with dprint                 |
@@ -63,18 +65,21 @@ It does nothing in CI.
 | secretlint   | Static analysis tool to catch secrets in files |
 | ls-lint      | File and directory name linting                |
 | shellcheck   | Static analysis for shell scripts              |
-| shfmt        | Shell script formatter                         |
+| shfmt        | Shell script formatter (dprint plugin)         |
 | shellspec    | BDD testing framework for shell scripts        |
-| jactionlint  | GitHub Actions workflow linter                 |
+| arbitre      | GitHub Actions workflow linter                 |
 | ghalint      | GitHub Actions security linter                 |
+| actions-lock | `gh` extension that checks the actions lock    |
 | textlint     | Text linting for documents                     |
 | markdownlint | Markdown linting                               |
 | cspell       | Spellchecker for code and documentation        |
 | dprint       | Code formatter                                 |
 
 > **Note**
-> `commitlint`, `concurrently`, `ls-lint`, `rimraf`, and `secretlint` are installed by pnpm.
-> The other tools are installed separately and must be available on `PATH`.
+> `commitlint`, `concurrently`, `cross-env`, `ls-lint`, `rimraf`, and `secretlint` are installed by pnpm.
+> `shfmt` is loaded by dprint as a plugin.
+> The other tools are installed separately and must be available on `PATH`
+> (`actions-lock` is installed with `gh extension install github/gh-actions-lock`).
 
 ## Release Notes
 

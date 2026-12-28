@@ -19,6 +19,10 @@
 !**/LICENSE*
 !**/CONTRIBUTING*
 
+# Allow version up documents
+!**/CHANGELOG*
+!**/Release-Note*
+
 # Allow .github directories
 !.github/
 !.github/**
@@ -31,23 +35,27 @@
 
 
 ## Root configs
+# allow on ext
+!*.json
+!*.jsonc
+!*.yaml
+!*.yml
+!*rc
+!*spec
+
+# allow pnpm packages
 !**/package.json
 !**/pnpm-lock.yaml
-!**/pnpm-workspace.yaml
-!**/renovate.json
-!**/lefthook.yml
-!**/dprint.jsonc
-!**/.shellspec
-!**/.mcp.json
-!**/CHANGELOG.*
-!**/Release-Note.*
 
-## Project directories
+# allow shell settings
+!**/.shellspec
+
+
+## Project general directories, configs, scripts
 # config files
 !configs/
-!configs/**
+!configs/**/
 !configs/**/*.json
-!configs/**/*.jsonc
 !configs/**/*.yml
 !configs/**/*.yaml
 !configs/**/*.toml
@@ -55,18 +63,18 @@
 !configs/**/*.js
 !configs/**/*.mjs
 
-# runners & scripts
+## Scripts
+# runners (for pnpm scripts)
 !/runners
-!/runners/**
+!/runners/**/
 !/runners/**/*.sh
+!/runners/**/*.ts
+
+# scripts (develop environment, ...)
 !/scripts
-!/scripts/**
+!/scripts/**/
 !/scripts/**/*.sh
 !/scripts/**/*.ts
-
-# bin (tool wrappers, libs & tests)
-!/bin
-!/bin/**
 
 # Documents
 !/docs/
@@ -78,38 +86,46 @@
 ## AI Agents
 # General
 !**/AGENT.md
-
-# claude code
 !**/CLAUDE*.md
 
 # allowlist details: .claude/.gitignore
 !.claude/
-!.claude/agents/
-!.claude/agents/**
-!.claude/rules/
-!.claude/rules/**
-!.claude/commands/
-!.claude/commands/**
+!.claude/**/
+!.claude/**/*.md
+!.claude/**/*.sh
+
 
 ##  Editor
 #   VSCode
 !.vscode/
+!.vscode/**/
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/*.code-snippets
+
+
+# cspell settings, dictionaries
 !.vscode/cspell*
-!.vscode/cspell*/**
+!.vscode/cspell*/**/
+!.vscode/cspell*/**/*.dic
 
 ## ---------------------------------------------------------------
 ##  Project specific
 
-
+# bin (tool wrappers, libs & tests)
+!/bin
+!/bin/**
 
 
 ## ---------------------------------------------------------------
-##   Allow ignore
+##   Allow settings/ignore
+
+# Allow settings
+!**/settings.json
+**/*.local.*
+
 # allow all gitignore
 !**/.gitignore
 !**/*ignore
