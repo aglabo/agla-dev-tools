@@ -42,9 +42,9 @@ When you make changes, please run the checks that match your changes:
   Run the tests for shell scripts.
 - **shellcheck** (`pnpm run lint:sh`)
   Lint shell scripts.
-- **shfmt** (`pnpm run check:sh`)
-  Check the format of shell scripts.
-- **jactionlint / ghalint** (`pnpm run lint:gha`)
+- **dprint** (`pnpm run check:dprint`)
+  Check the format of files, including shell scripts (shfmt).
+- **arbitre / ghalint** (`pnpm run lint:gha`)
   Lint GitHub Actions workflows.
 - **textlint** (`pnpm run lint:text`)
   Check writing quality for technical documentation.
@@ -59,8 +59,8 @@ We use these tools:
 
 <!-- textlint-disable ja-technical-writing/max-comma -->
 
-- Formatters: dprint (`pnpm run format:dprint`), shfmt (`pnpm run format:sh`)
-- Linters: shellcheck, jactionlint, ghalint, textlint, markdownlint
+- Formatters: dprint (`pnpm run format:dprint`), with shfmt for shell scripts
+- Linters: shellcheck, arbitre, ghalint, textlint, markdownlint
 - Spell checker: cspell
 
 <!-- textlint-enable ja-technical-writing/max-comma -->
