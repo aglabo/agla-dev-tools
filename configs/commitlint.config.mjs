@@ -1,4 +1,4 @@
-// src: ./configs/commitlint.config.mjs
+// src: configs/commitlint.config.mjs
 // @(#) : commitlint basic configuration
 //
 // Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
@@ -32,6 +32,7 @@ const BaseConfig = {
       'refactor', // Code change without fixing a bug or adding a feature
       'perf', // Performance improvement
       'ci', // CI/CD related change
+      'revert', // for revert commit
 
       // === Custom additions ===
       'config', // (custom) For configuration changes
