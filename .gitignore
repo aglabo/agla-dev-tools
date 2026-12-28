@@ -72,6 +72,7 @@
 
 # scripts (develop environment, ...)
 !/scripts
+!/scripts/libs
 !/scripts/**/
 !/scripts/**/*.sh
 !/scripts/**/*.ts
